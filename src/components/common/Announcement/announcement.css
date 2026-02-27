@@ -34,7 +34,7 @@
     border-radius: 1.25rem;
     
     /* 核心视觉：玻璃拟态 */
-    background: rgba(255, 255, 255, 0.55);
+    background: var(--glass-bg);
     backdrop-filter: var(--glass-blur-deep);
     -webkit-backdrop-filter: var(--glass-blur-deep);
     border: var(--glass-border);
@@ -175,7 +175,6 @@
    6. 暗黑模式适配 (Dark Mode)
    ========================================================================== */
 :root.dark .announcement-item {
-    background: var(--glass-bg); /* 降低亮度的深色玻璃 */
     border-color: rgba(255, 255, 255, 0.1);
 }
 :root.dark .announcement-item:hover {

@@ -38,7 +38,7 @@
     --glass-blur-lite: blur(8px);                  /* 轻模糊度 */
     --glass-blur: blur(12px);                      /* 标准模糊度 */
     --glass-blur-deep: blur(16px);                 /* 深层模糊（用于悬浮窗、移动端导航） */
-    --glass-bg: rgba(255, 255, 255, 0.8);        /* 亮色模式下半透明底色，赋予元素颜色并让模糊效果更真实 */
+    --glass-bg: rgba(255, 255, 255, 0.55);        /* 亮色模式下半透明底色，赋予元素颜色并让模糊效果更真实 */
     --glass-border: 1px solid var(--border-color); /* 极细的半透明边框，模拟玻璃的边缘折射感。 */
 }
 
