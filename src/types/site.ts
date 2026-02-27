@@ -21,7 +21,7 @@ export interface BaseLayoutProps {
   /** 页面 SEO 描述 (可选) */
   description?: string;
   /** 社交分享图片路径 (可选，/public 下路径) */
-  og_image?: string;
+  ogImage?: string;
   /** 
    * 分栏比例：左侧 Banner 占比百分比 
    * @default 50

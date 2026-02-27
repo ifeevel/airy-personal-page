@@ -15,7 +15,7 @@
  * Props:
  * - title: 页面标题
  * - description: 页面描述
- * - og_image: Open Graph 图片 URL
+ * - ogImage: Open Graph 图片 URL
  */
 
 import "@styles/global.css";
@@ -27,7 +27,7 @@ import Announcement from "@components/common/Announcement";
 import { getSiteConfig } from "@utils/config";
 import type { BaseLayoutProps as Props } from "@appTypes/site";
 
-const { title, description, og_image } = Astro.props;
+const { title, description, ogImage } = Astro.props;
 
 const siteConfig = await getSiteConfig();
 const announcements = siteConfig.announcements || [];
@@ -36,7 +36,7 @@ const announcements = siteConfig.announcements || [];
 <!doctype html>
 <html lang="zh-CN">
     <head>
-        <BaseHead title={title} description={description} og_image={og_image}>
+        <BaseHead title={title} description={description} ogImage={ogImage}>
             <slot name="head" />
         </BaseHead>
     </head>

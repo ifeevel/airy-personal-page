@@ -11,7 +11,7 @@
  * Props:
  * - title: 页面标题
  * - description: 页面描述
- * - og_image: Open Graph 图片
+ * - ogImage: Open Graph 图片
  */
 
 import { getSiteConfig } from "@utils/config";
@@ -23,12 +23,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
 const {
     title = siteConfig.title,
     description = siteConfig.description,
-    og_image = siteConfig.ogImage,
+    ogImage = siteConfig.ogImage,
 } = Astro.props;
 ---
 
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
 <!-- 主题设置脚本 -->
 <script is:inline>
@@ -102,7 +102,7 @@ const {
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{og_image && (<meta property="og:image" content={new URL(og_image, Astro.url)} />)}
+{ogImage && (<meta property="og:image" content={new URL(ogImage, Astro.url)} />)}
 <meta name="twitter:card" content="summary_large_image" />
 
 <!-- 技术栈 -->
