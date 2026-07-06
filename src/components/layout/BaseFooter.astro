@@ -32,16 +32,15 @@ const currentYear = new Date().getFullYear();
     <!-- 右侧页脚：内容区 -->
     <div class="site-footer__right">
         <div class="footer-powered">
-            Built with
-            <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="astro-link"
-                >Astro</a
-            >
-            <span>•</span>
-            Powered by
-            <a
-                href="https://cloudflare.com" target="_blank" rel="noopener noreferrer" class="cloudflare-link"
-                >Cloudflare</a
-            >
+            <span class="footer-powered__group">
+                <span>Built with</span>
+                <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="astro-link">Astro</a>
+            </span>
+            <span class="footer-powered__separator" aria-hidden="true">•</span>
+            <span class="footer-powered__group">
+                <span>Powered by</span>
+                <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer" class="cloudflare-link">Cloudflare</a>
+            </span>
         </div>
     </div>
 </footer>
@@ -108,7 +107,19 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer-powered {
-        display: block;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        column-gap: 0.5rem;
+        row-gap: 0.25rem;
+    }
+
+    .footer-powered__group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        white-space: nowrap;
     }
 
     .footer-powered a {
@@ -123,9 +134,8 @@ const currentYear = new Date().getFullYear();
         color: #f38020;
     }
 
-    /* 分隔符间距 - 左右各 0.25rem (4px) */
-    .footer-powered span {
-        margin: 0 0.25rem;
+    .footer-powered__separator {
+        color: color-mix(in srgb, currentColor 72%, transparent);
     }
 
     /* 响应式：移动端堆叠显示 */
@@ -142,6 +152,10 @@ const currentYear = new Date().getFullYear();
         .site-footer__right {
             width: 100%;
             text-align: center;
+        }
+
+        .footer-powered {
+            justify-content: center;
         }
     }
 </style>
