@@ -47,7 +47,7 @@ const site = defineCollection({
         text: z.string().optional(),
         external: z.boolean().optional()
       }).optional()
-    })).optional(),
+    })).nullish().transform((items) => items ?? []),
 
     about: z.object({
       description: z.string(),

@@ -30,7 +30,7 @@ import type { BaseLayoutProps as Props } from "@appTypes/site";
 const { title, description, ogImage } = Astro.props;
 
 const siteConfig = await getSiteConfig();
-const announcements = siteConfig.announcements || [];
+const announcements = siteConfig.announcements;
 ---
 
 <!doctype html>
@@ -42,7 +42,7 @@ const announcements = siteConfig.announcements || [];
     </head>
     <body>
         <!-- 全局公告 -->
-        <Announcement announcements={announcements} client:idle />
+        {announcements.length > 0 && <Announcement announcements={announcements} client:idle />}
 
         <!-- 暗黑模式切换按钮 -->
         <ThemeToggle />
